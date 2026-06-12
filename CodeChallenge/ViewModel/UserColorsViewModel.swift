@@ -40,7 +40,7 @@ class UserColorsViewModel {
                     self?.userColors = colors.data
                    
                     if self?.selectedColor == nil {
-                        self?.selectedColor = colors.data.first
+                        self?.selectedColor = colors.data?.first
                     }
                     
                     self?.delegate?.hideLoadingIndicator()

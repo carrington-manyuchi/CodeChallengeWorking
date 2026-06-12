@@ -9,90 +9,163 @@ import UIKit
 
 class BaseViewController: UIViewController {
     
-    var spinner = UIActivityIndicatorView(style: .large)
+    private var spinner = UIActivityIndicatorView(style: .large)
+    private var spinnerBackgroundView: UIView?
     
     override func loadView() {
-            view = UIView()
-            view.backgroundColor = .gray
-            spinner.translatesAutoresizingMaskIntoConstraints = false
-            view.addSubview(spinner)
-            spinner.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
-            spinner.centerYAnchor.constraint(equalTo: view.centerYAnchor).isActive = true
+        super.loadView()
+        
+        spinner.translatesAutoresizingMaskIntoConstraints = false
+        spinner.hidesWhenStopped = true
+        spinner.color = .systemBlue
+        view.addSubview(spinner)
+        
+        NSLayoutConstraint.activate([
+            spinner.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            spinner.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+        ])
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
         configureNavigationBarBackButton()
-        configureNavigationaBar()
+        configureNavigationBar()
     }
     
     func configureNavigationBarBackButton() {
         let backButtonImage = UIImage(systemName: "chevron.backward")
         navigationController?.navigationBar.backIndicatorImage = backButtonImage
         navigationController?.navigationBar.backIndicatorTransitionMaskImage = backButtonImage
-        navigationController?.navigationBar.barTintColor = .white
-        
-        UINavigationBar.appearance().barTintColor = .white
-        navigationItem.backBarButtonItem = UIBarButtonItem(title: nil, style: .plain, target: nil, action: nil)
+        navigationController?.navigationBar.tintColor = .white
+        navigationItem.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
     }
     
-    
-    func configureNavigationaBar() {
+    func configureNavigationBar() {  // 🔥 Fix: Corrected method name
+        let navBarColor = UIColorFromRGB(rgbValue: 0x39A7FF)
+        
         navigationController?.navigationBar.tintColor = .white
-        navigationController?.navigationBar.barTintColor = UIColorFromRGB(rgbValue: 0x39A7FF)
+        navigationController?.navigationBar.barTintColor = navBarColor
         navigationController?.navigationBar.titleTextAttributes = [
-            NSAttributedString.Key.foregroundColor: UIColor.white
-            
+            NSAttributedString.Key.foregroundColor: UIColor.white,
+            NSAttributedString.Key.font: UIFont.systemFont(ofSize: 18, weight: .semibold)
         ]
         navigationController?.navigationBar.isTranslucent = false
-        navigationController?.setNavigationBarHidden(false, animated: true)
         navigationController?.navigationBar.barStyle = .black
         navigationController?.navigationBar.shadowImage = UIImage()
         
         if #available(iOS 15.0, *) {
             let appearance = UINavigationBarAppearance()
             appearance.configureWithOpaqueBackground()
-            appearance.backgroundColor = UIColorFromRGB(rgbValue: 0x39A7FF)
+            appearance.backgroundColor = navBarColor
             appearance.titleTextAttributes = [
-                NSAttributedString.Key.foregroundColor: UIColor.white
+                NSAttributedString.Key.foregroundColor: UIColor.white,
+                NSAttributedString.Key.font: UIFont.systemFont(ofSize: 18, weight: .semibold)
             ]
             appearance.shadowImage = UIImage()
+            appearance.shadowColor = nil
             
-            navigationController?.navigationBar.standardAppearance = appearance;
-            navigationController?.navigationBar.scrollEdgeAppearance = navigationController?.navigationBar.standardAppearance
+            navigationController?.navigationBar.standardAppearance = appearance
+            navigationController?.navigationBar.scrollEdgeAppearance = appearance
+            navigationController?.navigationBar.compactAppearance = appearance
         }
     }
     
-    func configureNextButton() {
+    func configureNextButton(title: String = "Next") {
         let button = UIButton(type: .system)
         button.translatesAutoresizingMaskIntoConstraints = false
-        button.setTitle("Next", for: .normal)
+        button.setTitle(title, for: .normal)
         button.titleLabel?.font = .systemFont(ofSize: 14, weight: .bold)
         button.backgroundColor = .clear
-        
         button.tintColor = .white
         button.layer.masksToBounds = true
         button.layer.cornerRadius = 4
         button.layer.borderColor = UIColor.white.cgColor
-        button.layer.borderWidth = 2
-        button.widthAnchor.constraint(equalToConstant: 50).isActive = true
+        button.layer.borderWidth = 1.5
+        button.contentEdgeInsets = UIEdgeInsets(top: 6, left: 12, bottom: 6, right: 12)
         button.addTarget(self, action: #selector(didTapNextButton), for: .touchUpInside)
-        navigationItem.rightBarButtonItem = UIBarButtonItem(customView: button)
+        
+        let barButtonItem = UIBarButtonItem(customView: button)
+        navigationItem.rightBarButtonItem = barButtonItem
+    }
+    
+    func configureBackButton() {
+        let backButton = UIBarButtonItem(
+            image: UIImage(systemName: "chevron.backward"),
+            style: .plain,
+            target: self,
+            action: #selector(didTapBackButton)
+        )
+        backButton.tintColor = .white
+        navigationItem.leftBarButtonItem = backButton
     }
     
     @objc func didTapNextButton() {
+        // Override in subclass
+    }
+    
+    @objc func didTapBackButton() {
+        navigationController?.popViewController(animated: true)
     }
     
     func showLoading() {
-        spinner.startAnimating()
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else { return }
+            
+            // Add a semi-transparent background view
+            if self.spinnerBackgroundView == nil {
+                let backgroundView = UIView(frame: self.view.bounds)
+                backgroundView.backgroundColor = UIColor.black.withAlphaComponent(0.4)
+                backgroundView.translatesAutoresizingMaskIntoConstraints = false
+                self.view.addSubview(backgroundView)
+                
+                NSLayoutConstraint.activate([
+                    backgroundView.topAnchor.constraint(equalTo: self.view.topAnchor),
+                    backgroundView.bottomAnchor.constraint(equalTo: self.view.bottomAnchor),
+                    backgroundView.leadingAnchor.constraint(equalTo: self.view.leadingAnchor),
+                    backgroundView.trailingAnchor.constraint(equalTo: self.view.trailingAnchor)
+                ])
+                
+                self.spinnerBackgroundView = backgroundView
+                self.view.bringSubviewToFront(self.spinner)
+            }
+            
+            self.spinnerBackgroundView?.isHidden = false
+            self.spinner.startAnimating()
+            self.view.isUserInteractionEnabled = false
+        }
     }
     
     func hideLoading() {
-        spinner.stopAnimating()
+        DispatchQueue.main.async { [weak self] in
+            self?.spinner.stopAnimating()
+            self?.spinnerBackgroundView?.isHidden = true
+            self?.view.isUserInteractionEnabled = true
+        }
+    }
+    
+    func showAlert(title: String = "Error", message: String, completion: (() -> Void)? = nil) {
+        DispatchQueue.main.async { [weak self] in
+            let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
+                completion?()
+            })
+            self?.present(alert, animated: true)
+        }
+    }
+    
+    func showSuccessMessage(_ message: String, completion: (() -> Void)? = nil) {
+        DispatchQueue.main.async { [weak self] in
+            let alert = UIAlertController(title: "Success", message: message, preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
+                completion?()
+            })
+            self?.present(alert, animated: true)
+        }
     }
 }
 
+// MARK: - Extensions
 extension BaseViewController {
     
     func UIColorFromRGB(rgbValue: UInt) -> UIColor {
@@ -105,8 +178,20 @@ extension BaseViewController {
     }
     
     func formattedDate(_ date: Date?) -> String? {
+        guard let date = date else { return nil }
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "MMMM dd, yyyy"
-        return date.map { dateFormatter.string(from: $0) }
+        return dateFormatter.string(from: date)
+    }
+    
+    func formattedDateString(_ dateString: String?) -> String? {
+        guard let dateString = dateString else { return nil }
+        let inputFormatter = DateFormatter()
+        inputFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSZ"
+        
+        if let date = inputFormatter.date(from: dateString) {
+            return formattedDate(date)
+        }
+        return dateString
     }
 }

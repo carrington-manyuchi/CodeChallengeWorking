@@ -67,9 +67,24 @@ extension APICallService {
             
             let decoder = JSONDecoder()
             decoder.keyDecodingStrategy = .convertFromSnakeCase
-            let value = try decoder.decode(T.self, from: data)
             
-            return .success(value)
+            do {
+                        let value = try decoder.decode(T.self, from: data)
+                        return .success(value)
+                    } catch let DecodingError.keyNotFound(key, context) {
+                        print("❌ Key '\(key)' not found at path: \(context.codingPath)")
+                        print("Debug description: \(context.debugDescription)")
+                        
+                        // Print the raw data as string for debugging
+                        if let jsonString = String(data: data, encoding: .utf8) {
+                            print("Raw JSON: \(jsonString)")
+                        }
+                        return .failure(.requestFailed)
+                    } catch {
+                        print("❌ Decoding error: \(error)")
+                        return .failure(.requestFailed)
+                    }
+
         } catch(let error) {
             print("❌ Fetch error: \(error)")
             return .failure(.requestFailed)

@@ -9,8 +9,8 @@
 import UIKit
 
 class ColorsTableViewCell: UITableViewCell {
-            
-     let cardView: UIView = {
+    
+    let cardView: UIView = {
         let myView = UIView()
         myView.translatesAutoresizingMaskIntoConstraints = false
         myView.layer.borderColor = UIColor.systemGray5.cgColor
@@ -28,7 +28,7 @@ class ColorsTableViewCell: UITableViewCell {
         return myView
     }()
     
-     let colorNameLabel: UILabel = {
+    let colorNameLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
         label.text = "Color Name"
@@ -39,7 +39,7 @@ class ColorsTableViewCell: UITableViewCell {
     }()
     
     public static let identifier = "ColorsTableViewCell"
-
+    
     /** initializing views */
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -53,14 +53,18 @@ class ColorsTableViewCell: UITableViewCell {
     
     private func setupUI() {
         contentView.addSubview(cardView)
-       // cardView.addSubview(selectColorButton)
         cardView.addSubview(colorNameLabel)
         cardView.addSubview(colorView)
     }
     
     func configure(with color: SingleColor) {
-        colorNameLabel.text = color.name
-        colorView.backgroundColor = UIColor(hex: color.color)
+        colorNameLabel.text = color.name ?? "Unknown Color"
+        
+        if let hexColor = color.color {
+            colorView.backgroundColor = UIColor(hex: hexColor)
+        } else {
+            colorView.backgroundColor = .systemGray5  
+        }
     }
     
     private func configureConstraints() {
@@ -85,7 +89,7 @@ class ColorsTableViewCell: UITableViewCell {
         ]
         
         NSLayoutConstraint.activate(cardViewConstraints)
-       // NSLayoutConstraint.activate(selectColorButtonConstraints)
+        // NSLayoutConstraint.activate(selectColorButtonConstraints)
         NSLayoutConstraint.activate(colorNameLabelConstraints)
         NSLayoutConstraint.activate(colorViewButtonConstraints)
     }
@@ -96,13 +100,13 @@ extension UIColor {
     convenience init?(hex: String) {
         var hexSanitized = hex.trimmingCharacters(in: .whitespacesAndNewlines)
         hexSanitized = hexSanitized.replacingOccurrences(of: "#", with: "")
-
+        
         var rgb: UInt64 = 0
-
+        
         guard Scanner(string: hexSanitized).scanHexInt64(&rgb) else {
             return nil
         }
-
+        
         self.init(
             red: CGFloat((rgb & 0xFF0000) >> 16) / 255.0,
             green: CGFloat((rgb & 0x00FF00) >> 8) / 255.0,

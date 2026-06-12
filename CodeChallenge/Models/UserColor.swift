@@ -10,9 +10,9 @@ import Foundation
 
 // MARK: - UserColor
 struct UserColor: Codable {
-    let page, perPage, total, totalPages: Int
-    let data: [SingleColor]
-    let support: Support
+    let page, perPage, total, totalPages: Int?
+    let data: [SingleColor]?
+    let support: Support?
 
     enum CodingKeys: String, CodingKey {
         case page
@@ -25,10 +25,10 @@ struct UserColor: Codable {
 
 // MARK: - SingleColor
 struct SingleColor: Codable {
-    let id: Int
-    let name: String
-    let year: Int
-    let color, pantoneValue: String
+    let id: Int?
+    let name: String?
+    let year: Int?
+    let color, pantoneValue: String?
 
     enum CodingKeys: String, CodingKey {
         case id, name, year, color

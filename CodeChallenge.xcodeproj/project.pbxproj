@@ -37,6 +37,7 @@
 		8C7DF5E52AFD410A0003DD45 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8C7DF5E32AFD410A0003DD45 /* LaunchScreen.storyboard */; };
 		8CD3385B2AFF68A800D660EC /* ColorsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CD3385A2AFF68A800D660EC /* ColorsViewController.swift */; };
 		8CD3385D2AFF68C700D660EC /* ColorsTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CD3385C2AFF68C700D660EC /* ColorsTableViewCell.swift */; };
+		E637F19E2FDC528E00DC88F1 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = E637F19D2FDC528E00DC88F1 /* UIColor+Extension.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -72,6 +73,7 @@
 		8C7DF5E62AFD410A0003DD45 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8CD3385A2AFF68A800D660EC /* ColorsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorsViewController.swift; sourceTree = "<group>"; };
 		8CD3385C2AFF68C700D660EC /* ColorsTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorsTableViewCell.swift; sourceTree = "<group>"; };
+		E637F19D2FDC528E00DC88F1 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -85,21 +87,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		8C049BB42AFD492900012905 /* Utils */ = {
-			isa = PBXGroup;
-			children = (
-				8C049BB52AFD493600012905 /* Extensions */,
-			);
-			path = Utils;
-			sourceTree = "<group>";
-		};
-		8C049BB52AFD493600012905 /* Extensions */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Extensions;
-			sourceTree = "<group>";
-		};
 		8C049BCE2AFE5E3F00012905 /* Services */ = {
 			isa = PBXGroup;
 			children = (
@@ -191,8 +178,8 @@
 		8C7DF5D72AFD41080003DD45 /* CodeChallenge */ = {
 			isa = PBXGroup;
 			children = (
+				E637F19C2FDC526700DC88F1 /* Extensions */,
 				8C049BE72AFEDD7E00012905 /* Supporting */,
-				8C049BB42AFD492900012905 /* Utils */,
 				8C049BD12AFE66D900012905 /* Models */,
 				8C049BE52AFED49E00012905 /* Views */,
 				8C049BDA2AFE6C8800012905 /* ViewModel */,
@@ -201,6 +188,14 @@
 				8C7DF5E62AFD410A0003DD45 /* Info.plist */,
 			);
 			path = CodeChallenge;
+			sourceTree = "<group>";
+		};
+		E637F19C2FDC526700DC88F1 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				E637F19D2FDC528E00DC88F1 /* UIColor+Extension.swift */,
+			);
+			path = Extensions;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -292,6 +287,7 @@
 				8C448CD92B051ED60003BF18 /* UserInfo.swift in Sources */,
 				8C049BB12AFD467900012905 /* LoginViewController.swift in Sources */,
 				8C049BD72AFE682600012905 /* UserColor.swift in Sources */,
+				E637F19E2FDC528E00DC88F1 /* UIColor+Extension.swift in Sources */,
 				8C049BBB2AFD67EA00012905 /* EmployeesTableViewCell.swift in Sources */,
 				8C7DF5DB2AFD41080003DD45 /* SceneDelegate.swift in Sources */,
 				8C049BE92AFF587900012905 /* SuccessViewController.swift in Sources */,
